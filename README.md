@@ -41,18 +41,18 @@ Tweak ZaloLiquidGlass (⁠com.custom.zaloliquidglass⁠) dành cho Zalo (⁠vn.c
 ￼ Sao chép Log Debug — Xem và copy nhanh log chẩn đoán (gồm ⁠CALLREC_INSTALL⁠, ⁠CALLREC_SAVE⁠, ⁠DRIVE_FOLDER⁠, ⁠DRIVE_CLEAN⁠, v.v.).
 # Cấu trúc dự án
 ZaloLiquidGlass/
-├── .github/workflows/build.yml   # GitHub Actions build workflow
-├── Makefile                      # Cấu hình build Theos (rootless, arm64)
-├── control                       # Metadata gói Debian/Cydia/Sileo
-├── ZaloLiquidGlass.plist         # Filter bundle ID: vn.com.vng.zingalo
-├── Tweak.x                       # Hooks Logos
-├── Tweak.m                       # Mã nguồn chính (UI, Font, CallRecorder, Drive Backup...)
-├── ZolaPush.m                    # Hỗ trợ xử lý push notification
-├── fishhook.h / fishhook.c       # Rebinding symbol Mach-O cho AudioUnit
+├── .github/workflows/build.yml   # GitHub Actions build workflow.
+├── Makefile                      # Cấu hình build Theos (rootless, arm64).
+├── control                       # Metadata gói Debian/Cydia/Sileo.
+├── ZaloLiquidGlass.plist         # Filter bundle ID: vn.com.vng.zingalo.
+├── Tweak.x                       # Hooks Logos.
+├── Tweak.m                       # Mã nguồn chính (UI, Font, CallRecorder, Drive Backup...).
+├── ZolaPush.m                    # Hỗ trợ xử lý push notification.
+├── fishhook.h / fishhook.c       # Rebinding symbol Mach-O cho AudioUnit.
 └── README.md
 
 Credits
-￼ LSNguyen
-￼ Vịt Zời
-￼ FadedRK
-￼ Cộng đồng LSNguyen
+1. LSNguyen: người làm dự án .
+2. Vịt Zời: test app , hỗ trợ
+3. FadedRK : Fix thông báo , fix lỗi "You've got new notification" khi dùng Zalo iPA
+4. Cộng đồng LSNguyen : hỗ trợ
