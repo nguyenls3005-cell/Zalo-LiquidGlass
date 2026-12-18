@@ -1,0 +1,8 @@
+Package: com.custom.zaloliquidglass
+Name: ZaloLiquidGlass
+Version: 9.1.9
+Architecture: iphoneos-arm64
+Description: Liquid Glass iOS 26 SDK cho Zalo (vn.com.vng.zingalo) - Kinh trong suot iOS 26 that cho Header/Chat/Input Bar, trong suot toan bo danh sach Chat/Danh ba/Kham pha/Nhat ky/Ca nhan, fix chong chu Danh ba va fix menu nhan giu tin nhan.
+Maintainer: Custom
+Author: Custom
+Section: Tweaks

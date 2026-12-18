@@ -1,0 +1,38 @@
+name: Build ZaloLiquidGlass .deb
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git ~/theos
+          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+
+      - name: Link iOS 26+ SDK from Xcode
+        run: |
+          mkdir -p ~/theos/sdks
+          XCODE_SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          ln -sfn "$XCODE_SDK" ~/theos/sdks/iPhoneOS26.0.sdk
+          ls -la ~/theos/sdks
+
+      - name: Build Rootless .deb
+        run: |
+          make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+
+      - name: Build Rootful .deb
+        run: |
+          make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=
+
+      - name: Upload .deb packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZaloLiquidGlass-debs
+          path: packages/*.deb
